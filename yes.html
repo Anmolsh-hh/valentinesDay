@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yay!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card glass">
+            <h1>Yay! I knew it! 🥰</h1>
+            <p>Happy Valentine's Day! ❤️</p>
+            <img src="images/cat-love1.gif" alt="Cat hug" style="max-width: 100%; border-radius: 10px; margin-top: 20px;">
+        </div>
+    </div>
+    
+    <!-- Dancing twerk GIFs -->
+    <img src="images/funny-twerk.gif" class="twerk-gif twerk-1" alt="Dancing">
+    <img src="images/funny-twerk2.gif" class="twerk-gif twerk-2" alt="Dancing">
+    <img src="images/funny-twerk3.gif" class="twerk-gif twerk-3" alt="Dancing">
+    
+    <style>
+        .twerk-gif {
+            position: fixed;
+            width: 150px;
+            height: auto;
+            z-index: 1000;
+            animation: bounce 1s ease-in-out infinite;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .twerk-1 {
+            bottom: 20px;
+            left: 20px;
+            animation-delay: 0s;
+        }
+        
+        .twerk-2 {
+            bottom: 20px;
+            right: 20px;
+            animation-delay: 0.3s;
+        }
+        
+        .twerk-3 {
+            top: 20px;
+            right: 20px;
+            animation-delay: 0.6s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) scale(1.05);
+            }
+        }
+        
+        /* Hide on small screens */
+        @media (max-width: 768px) {
+            .twerk-gif {
+                width: 80px;
+            }
+        }
+    </style>
+    
+    <script>
+        // Trigger confetti
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#ff4d6d', '#ff8fa3', '#ffffff']
+        });
+
+        // Loop confetti
+        setInterval(() => {
+            confetti({
+                particleCount: 50,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ff4d6d', '#ff8fa3', '#ffffff']
+            });
+            confetti({
+                particleCount: 50,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ff4d6d', '#ff8fa3', '#ffffff']
+            });
+        }, 2000);
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

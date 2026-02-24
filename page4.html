@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Chance!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .moving-no {
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card glass">
+            <img src="images/sad-cat.gif" alt="Heartbroken cat" class="card-img">
+            <h1>Last chance! 💔</h1>
+            <p>You're breaking my heart! Don't do this!</p>
+            <div class="buttons" style="position: relative; height: 120px; display: flex; justify-content: center; align-items: center;">
+                <a href="yes.html" class="btn yes-btn yes-btn-size-4">Yes!</a>
+                <a href="index.html" class="btn no-btn" id="runaway-btn">No</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        const noBtn = document.getElementById('runaway-btn');
+        const yesBtn = document.querySelector('.yes-btn');
+        const buttonsContainer = document.querySelector('.buttons');
+        
+        // Position No button to the side initially (visible)
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = 'calc(50% + 120px)'; // Start visible to the right
+        noBtn.style.transform = 'translateX(-50%)';
+        noBtn.style.zIndex = '1';
+        noBtn.style.opacity = '1';
+        
+        yesBtn.style.position = 'relative';
+        yesBtn.style.zIndex = '10';
+        
+        // Store the original "visible" position of No button
+        const containerRect = buttonsContainer.getBoundingClientRect();
+        const originalNoBtnX = containerRect.left + containerRect.width / 2 + 120;
+        const originalNoBtnY = containerRect.top + containerRect.height / 2;
+        
+        // Track mouse movement
+        document.addEventListener('mousemove', (e) => {
+            // Calculate horizontal and vertical distances separately
+            const horizontalDistance = Math.abs(e.clientX - originalNoBtnX);
+            const verticalDistance = Math.abs(e.clientY - originalNoBtnY);
+            
+            // Only hide if cursor is close horizontally AND reasonably close vertically
+            // This prevents weird behavior when approaching from top/bottom
+            if (horizontalDistance < 100 && verticalDistance < 60) {
+                // Hide behind Yes button based on horizontal distance
+                const hideAmount = Math.min(1, (100 - horizontalDistance) / 100);
+                const offset = 120 * (1 - hideAmount);
+                noBtn.style.left = `calc(50% + ${offset}px)`;
+                noBtn.style.opacity = Math.max(0.2, 1 - hideAmount * 0.8);
+                noBtn.style.transition = 'all 0.15s ease';
+            } else {
+                // Stay visible to the side
+                noBtn.style.left = 'calc(50% + 120px)';
+                noBtn.style.opacity = '1';
+                noBtn.style.transition = 'all 0.3s ease';
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
